@@ -1,0 +1,44 @@
+﻿@model IEnumerable<StudentApp.Models.Student>
+@{
+    var total = (int)ViewBag.Total;
+    var pageNumber = (int)ViewBag.PageNumber;
+    var size = (int)ViewBag.PageSize;
+    var totalPages = (total + size - 1) / size;
+}
+<h2>Students List</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Full Name</th>
+            <th>Birthday</th>
+            <th>EClass</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.FirstName @s.MiddleName @s.LastName</td>
+            <td>@s.Birthday.ToShortDateString()</td>
+            <td>@s.EClass</td>
+            <td>@s.Phone</td>
+            <td>@s.Email</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<div>
+    Page @pageNumber / @totalPages
+    @if (pageNumber > 1)
+    {
+        <a href="@Url.Action("Index", new { page = pageNumber - 1 })">Prev</a>
+    }
+    @if (pageNumber < totalPages)
+    {
+        <a href="@Url.Action("Index", new { page = pageNumber + 1 })">Next</a>
+    }
+</div>

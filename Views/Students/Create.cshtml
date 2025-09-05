@@ -1,0 +1,37 @@
+﻿@model StudentApp.Models.Student
+<h2>Create Student</h2>
+<form asp-action="Create" method="post">
+    <div>
+        <label>First Name</label>
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+    <div>
+        <label>Middle Name</label>
+        <input asp-for="MiddleName" />
+    </div>
+    <div>
+        <label>Last Name</label>
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+    <div>
+        <label>Birthday</label>
+        <input asp-for="Birthday" type="date" />
+    </div>
+    <div>
+        <label>EClass</label>
+        <input asp-for="EClass" />
+    </div>
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+        <span asp-validation-for="Phone"></span>
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <button type="submit">Save</button>
+</form>
